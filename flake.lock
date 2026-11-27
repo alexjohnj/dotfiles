@@ -20,6 +20,23 @@
         "type": "github"
       }
     },
+    "asimov": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1785419944,
+        "narHash": "sha256-w3mmSu56vtiqoet6P2OFWcUVCdME2ckMTj3k7PRzw8I=",
+        "owner": "stevegrunwell",
+        "repo": "asimov",
+        "rev": "4b926d15c31e5914eb5c71b875703bd4770d8d03",
+        "type": "github"
+      },
+      "original": {
+        "owner": "stevegrunwell",
+        "ref": "v0.12.0",
+        "repo": "asimov",
+        "type": "github"
+      }
+    },
     "bun2nix": {
       "inputs": {
         "flake-parts": [
@@ -239,6 +256,7 @@
     "root": {
       "inputs": {
         "agenix": "agenix",
+        "asimov": "asimov",
         "emacs-overlay": "emacs-overlay",
         "home-manager": "home-manager",
         "llm-agents": "llm-agents",

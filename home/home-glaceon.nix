@@ -1,8 +1,24 @@
-{ pkgs, ... }:
+{ pkgs, asimov, ... }:
+let
+  asimovPkg = pkgs.callPackage ../packages/asimov/default.nix { src = asimov; };
+in
 {
   home.packages = with pkgs; [
     watchman
+    asimovPkg
   ];
+
+  # Hourly to match Time Machine's backup interval, so new worktrees are
+  # excluded before most backups pick them up.
+  launchd.agents.asimov = {
+    enable = true;
+    config = {
+      Label = "com.stevegrunwell.asimov";
+      ProgramArguments = [ "${asimovPkg}/bin/asimov" ];
+      RunAtLoad = true;
+      StartInterval = 3600;
+    };
+  };
 
   programs.mise.enable = true;
 

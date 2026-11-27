@@ -43,6 +43,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    asimov = {
+      url = "github:stevegrunwell/asimov/v0.12.0";
+      flake = false;
+    };
+
     rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
   };
   outputs =
@@ -57,6 +62,7 @@
       yomitan-api,
       noctalia,
       emacs-overlay,
+      asimov,
       rex,
       ...
     }@inputs:
@@ -120,6 +126,7 @@
             llm-agents
             mattpocock-skills
             yomitan-api
+            asimov
             ;
         };
         modules = [
