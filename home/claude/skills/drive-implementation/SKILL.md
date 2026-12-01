@@ -8,8 +8,13 @@ You have been provided the description of something to build.
 
 The goal is to drive the entire development of the feature.
 
-Every **child agent** below is an interactive `claude` you orchestrate with
-Rex. Call the Skill tool with `rex` before your first Rex command.
+Every **child agent** below is either a subagent or a Rex child:
+
+- **Subagent** (the Agent tool, run in the background): the default.
+- **Rex child** (an interactive `claude` you orchestrate with Rex): only when
+  the child works in a different working directory from yours (another
+  repository or a worktree), or is long-lived and needs two-way communication
+  with you. Call the Skill tool with `rex` before your first Rex command.
 
 Communication to and from child agents should be sparse. Communicate primarily
 through **context pointers**: to the spec, tickets, research notes, and previous
@@ -21,25 +26,29 @@ commits. Don't duplicate information already available via pointers.
   renamed after the feature. Rex can't move panes between sessions, so don't
   create a new one. Do this before launching the first child; this skill is
   the user's request to rename the session and add tabs.
-- Your own pane stays in its current tab. Each repository the feature touches
-  gets its own tab in the session, named after the repository. Children
+- Your own pane stays in its current tab. Each repository a Rex child works in
+  gets its own tab in the session, named after the repository. Rex children
   working in a repository appear as panes in that repository's tab.
-- Always start children inside this session, never in a new one.
+- Always start Rex children inside this session, never in a new one.
 
 ### Child agents
 
-- Start each child as a pane in its repository's tab without taking focus,
+- Each task names its scope, the skill to call, and where to write long
+  output.
+- After launching children, end your turn and wait for their reports. Then
+  read the actual result (notes file, commits) before acting on a report.
+
+#### Rex children
+
+- Start each Rex child as a pane in its repository's tab without taking focus,
   labelled after its role (e.g. `explore`, `impl-<slug>`, `verify`), running
   `claude` with its first task as the prompt.
 - Launch each child in the repository it works in, so it picks up that
   repository's `AGENTS.md`, skills, hooks and settings.
-- Each task names its scope, the skill to call, and where to write long
-  output. It permits the child to start subagents and asks it to report back
-  when done or stuck by sending a one-line message to your pane
-  (`$REX_SESSION` and `$REX_BLOCK`) with the `rex` skill.
-- After launching children, end your turn and wait for their reports. Then
-  read the actual result (notes file, commits) before acting on a report.
-  Capture a child's pane if it has gone quiet.
+- Its task permits it to start subagents and asks it to report back when done
+  or stuck by sending a one-line message to your pane (`$REX_SESSION` and
+  `$REX_BLOCK`) with the `rex` skill.
+- Capture a Rex child's pane if it has gone quiet.
 
 ### Steps
 
@@ -70,7 +79,7 @@ commits. Don't duplicate information already available via pointers.
 7. If the `verify` child agent flags any issues, go back to step 4. and address
    them with an implementer child agent.
 8. When verification has finished, the working tree should be clean with all
-   work committed. Close every child pane and repository tab you started. Write
+   work committed. Close every Rex child pane and repository tab you started. Write
    `report.html` to the notes directory and `open` it. It covers:
    1. Relevant implementation notes.
    2. Anything that has diverged from what was originally scoped.
