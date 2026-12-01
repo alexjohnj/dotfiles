@@ -7,7 +7,11 @@
 }:
 let
   asimovPkg = pkgs.callPackage ../packages/asimov/default.nix { src = asimov; };
-  leafPkg = leaf.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  # Swift is needed to build leaf's WebKit browser helper; without it
+  # `leaf browser` is left out of the build.
+  leafPkg = leaf.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+    nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.swift ];
+  });
 in
 {
   home.packages = with pkgs; [
