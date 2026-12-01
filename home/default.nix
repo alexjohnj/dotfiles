@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   home.username = "alex";
   home.homeDirectory =
@@ -11,6 +11,11 @@
 
   home.stateVersion = "23.11";
   programs.home-manager.enable = true;
+
+  programs.nh = {
+    enable = true;
+    flake = "${config.home.homeDirectory}/dotfiles";
+  };
 
   home.packages = with pkgs; [
     (aspellWithDicts (dicts: [ dicts.en ]))
@@ -25,7 +30,6 @@
     jq
     less
     multimarkdown
-    nh
     nil
     nixd
     nixfmt
