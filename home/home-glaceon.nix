@@ -1,4 +1,5 @@
 {
+  lib,
   pkgs,
   asimov,
   leaf,
@@ -6,12 +7,13 @@
 }:
 let
   asimovPkg = pkgs.callPackage ../packages/asimov/default.nix { src = asimov; };
+  leafPkg = leaf.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
   home.packages = with pkgs; [
     watchman
     asimovPkg
-    leaf.packages.${pkgs.stdenv.hostPlatform.system}.default
+    leafPkg
   ];
 
   # Hourly to match Time Machine's backup interval, so new worktrees are
@@ -28,9 +30,32 @@ in
 
   programs.mise.enable = true;
 
-  programs.claude-code.settings = {
-    model = "opus";
-    advisorModel = "fable";
+  programs.claude-code = {
+    settings = {
+      model = "opus";
+      advisorModel = "fable";
+
+      # Opens plans in a leaf pane for review before Claude exits plan mode.
+      hooks.PermissionRequest = [
+        {
+          matcher = "ExitPlanMode";
+          hooks = [
+            {
+              type = "command";
+              command = "${lib.getExe leafPkg} hook claude";
+              timeout = 86400;
+            }
+          ];
+        }
+      ];
+    };
+
+    skills = lib.genAttrs [
+      "leaf"
+      "leaf-plan"
+      "leaf-review"
+      "leaf-config"
+    ] (name: "${leaf}/skills/${name}");
   };
 
   targets.darwin = {
