@@ -128,6 +128,27 @@
         "type": "github"
       }
     },
+    "leaf": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796037706,
+        "narHash": "sha256-2Q3aYbY09d9OhqduQpqDWWB7hB9j4O+bpuffz2XkTXQ=",
+        "owner": "DeepanshuMishraa",
+        "repo": "leaf",
+        "rev": "88b15d1b2c1ae25504ca2eb9cff85143269ac4d3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "DeepanshuMishraa",
+        "ref": "v0.19.4",
+        "repo": "leaf",
+        "type": "github"
+      }
+    },
     "llm-agents": {
       "inputs": {
         "bun2nix": "bun2nix",
@@ -253,6 +274,7 @@
         "asimov": "asimov",
         "emacs-overlay": "emacs-overlay",
         "home-manager": "home-manager",
+        "leaf": "leaf",
         "llm-agents": "llm-agents",
         "mattpocock-skills": "mattpocock-skills",
         "nixpkgs": "nixpkgs",

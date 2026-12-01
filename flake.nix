@@ -49,6 +49,11 @@
     };
 
     rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
+
+    leaf = {
+      url = "github:DeepanshuMishraa/leaf/v0.19.4";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs =
     {
@@ -64,6 +69,7 @@
       emacs-overlay,
       asimov,
       rex,
+      leaf,
       ...
     }@inputs:
     let
@@ -127,6 +133,7 @@
             mattpocock-skills
             yomitan-api
             asimov
+            leaf
             ;
         };
         modules = [

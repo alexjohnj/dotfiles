@@ -1,4 +1,9 @@
-{ pkgs, asimov, ... }:
+{
+  pkgs,
+  asimov,
+  leaf,
+  ...
+}:
 let
   asimovPkg = pkgs.callPackage ../packages/asimov/default.nix { src = asimov; };
 in
@@ -6,6 +11,7 @@ in
   home.packages = with pkgs; [
     watchman
     asimovPkg
+    leaf.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   # Hourly to match Time Machine's backup interval, so new worktrees are
