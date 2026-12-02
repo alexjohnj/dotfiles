@@ -135,16 +135,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796037706,
-        "narHash": "sha256-2Q3aYbY09d9OhqduQpqDWWB7hB9j4O+bpuffz2XkTXQ=",
+        "lastModified": 1796144241,
+        "narHash": "sha256-DVzVJDJn0GaaBLrCzxwBA1Z7VzYZk6tPyTMOF159T0s=",
         "owner": "DeepanshuMishraa",
         "repo": "leaf",
-        "rev": "88b15d1b2c1ae25504ca2eb9cff85143269ac4d3",
+        "rev": "8531cb8df6c59b230ec7ec8b37c3f2f53adc3c75",
         "type": "github"
       },
       "original": {
         "owner": "DeepanshuMishraa",
-        "ref": "v0.19.4",
+        "ref": "v0.20.0",
         "repo": "leaf",
         "type": "github"
       }

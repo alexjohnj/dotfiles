@@ -51,7 +51,7 @@
     rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
 
     leaf = {
-      url = "github:DeepanshuMishraa/leaf/v0.19.4";
+      url = "github:DeepanshuMishraa/leaf/v0.20.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
