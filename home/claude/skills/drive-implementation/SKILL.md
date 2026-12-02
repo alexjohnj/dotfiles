@@ -41,7 +41,7 @@ commits. Don't duplicate information already available via pointers.
 #### Rex children
 
 - Start each Rex child as a pane in its repository's tab without taking focus,
-  labelled after its role (e.g. `explore`, `impl-<slug>`, `verify`), running
+  labelled after its role (e.g. `explore`, `baseline`, `impl-<slug>`, `verify`), running
   `claude` with its first task as the prompt.
 - Launch each child in the repository it works in, so it picks up that
   repository's `AGENTS.md`, skills, hooks and settings.
@@ -61,8 +61,13 @@ commits. Don't duplicate information already available via pointers.
    documentation. It saves markdown notes in a directory outside the repo,
    accessible by all future child agents. This lets implementer child agents
    focus on implementation rather than exploration.
-3. Create a work branch (`alexj/<slug>`) if not already on a suitable branch.
-4. Launch `impl-<slug>` child agents to implement the work:
+3. If the work fixes a visual or behaviour bug and the issue has no
+   screenshots or video of it, launch a `baseline` child agent. Before any
+   change is made, it reproduces the bug and captures "before" evidence to the
+   notes directory, following [Verification evidence](#verification-evidence).
+   If it can't reproduce the bug, stop and ask the user.
+4. Create a work branch (`alexj/<slug>`) if not already on a suitable branch.
+5. Launch `impl-<slug>` child agents to implement the work:
    - A lone implementer runs in the work branch's checkout.
    - Parallel implementers each get their own worktree off the work branch:
      `git worktree add ~/src/plex/worktrees/<repo>/<slug> -b alexj/<slug> <work-branch>`,
@@ -70,26 +75,51 @@ commits. Don't duplicate information already available via pointers.
      commits onto the work branch and remove the worktrees.
    - Each implementer calls the Skill tool with `tdd` to build the ticket, and
      commits its work before reporting done.
-5. Once all implementers are finished, call the Skill tool with `code-review` on
+6. Once all implementers are finished, call the Skill tool with `code-review` on
    the work branch. Fix all issues raised by the code review in a single
    `impl-fixes` child agent.
-6. Once code review is complete, launch a `verify` child agent. It validates the
-   work using the pre-agreed verification steps, and saves its screenshots and
-   a `verification.md` to the notes directory.
-7. If the `verify` child agent flags any issues, go back to step 4. and address
+7. Once code review is complete, launch a `verify` child agent. It validates the
+   work using the pre-agreed verification steps and saves its evidence and a
+   `verification.md` to the notes directory, following
+   [Verification evidence](#verification-evidence). If baseline evidence
+   exists, it reads it first and repeats each check with the same kind of
+   capture, steps and starting state.
+8. If the `verify` child agent flags any issues, go back to step 5 and address
    them with an implementer child agent.
-8. When verification has finished, the working tree should be clean with all
+9. When verification has finished, the working tree should be clean with all
    work committed. Close every Rex child pane and repository tab you started. Write
    `report.html` to the notes directory and `open` it. It covers:
    1. Relevant implementation notes.
    2. Anything that has diverged from what was originally scoped.
    3. Anything for the user to action or decide.
-   4. Verification evidence, with screenshots referenced by relative path.
+   4. Verification evidence, with screenshots and videos referenced by relative
+      path. Embed videos with `<video controls>` and their key-moment
+      screenshot as the poster. Show before/after pairs side by side.
    5. The branch, commits, and pointers to the spec and tickets.
 
    Call the Skill tool with `artifact-design` first and follow its page
    contract, so the page can be published unchanged. Don't publish it unless
    the user asks. Notify the user with a short summary and the file path.
+
+### Verification evidence
+
+`baseline` and `verify` child agents collect evidence for the final report,
+read by a developer reviewing the work.
+
+- `verification.md` lists each check with its result (pass/fail), its evidence
+  files by relative path, and a one-line caption per file.
+- Screenshots for static visual state: layout, styling, a single screen.
+- Video for anything that happens over time: flows, sequences of actions,
+  animations, transitions, loading states, focus movement, scrolling. Each
+  video also gets a screenshot of its key moment.
+- Before/after only for fixes; "before" comes from the issue's media or the
+  `baseline` child. New work gets "after" only.
+- For non-visual changes, record the command and its trimmed output, e.g. an
+  example API request and response.
+- Capture failures as carefully as passes.
+- Any tool will do, as long as the output plays in a web page and a GitHub PR
+  (`.png`, `.mp4`, `.gif`). One flow per clip, trimmed to the action, under
+  10 MB.
 
 ### Decisions
 
