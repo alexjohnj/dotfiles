@@ -18,7 +18,7 @@ let
   ensureChromeScript = pkgs.writeShellApplication {
     name = "claude-ensure-chrome";
     text =
-      if pkgs.stdenv.isDarwin then
+      if pkgs.stdenv.hostPlatform.isDarwin then
         ''
           if ! pgrep -xq "Google Chrome"; then
             open -g -a "Google Chrome" --args --profile-directory="Profile 1"
