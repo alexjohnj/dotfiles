@@ -31,6 +31,19 @@ commits. Don't duplicate information already available via pointers.
   working in a repository appear as panes in that repository's tab.
 - Always start Rex children inside this session, never in a new one.
 
+### Scope
+
+The **scope** is the goal in the description and the code the work branch must
+change to reach it. You guard it: every change on the work branch traces back
+to the goal.
+
+- Children keep their diffs within scope. Anything they notice outside it
+  (pre-existing bugs, refactors, cleanups of neighbouring code) they report as a
+  **follow-up** instead of changing it.
+- Before accepting a child's commits, read their diff and send back any hunk
+  that doesn't trace to its task.
+- Follow-ups go in the report for the user to decide on.
+
 ### Child agents
 
 - Each task names its scope, the skill to call, and where to write long
@@ -76,22 +89,29 @@ commits. Don't duplicate information already available via pointers.
    - Each implementer calls the Skill tool with `tdd` to build the ticket, and
      commits its work before reporting done.
 6. Once all implementers are finished, call the Skill tool with `code-review` on
-   the work branch. Fix all issues raised by the code review in a single
-   `impl-fixes` child agent.
+   the work branch. Triage each finding against the [scope](#scope):
+   - **In scope**: a defect the work branch introduces, or part of the goal it
+     misses.
+   - **Follow-up**: everything else, including pre-existing issues, refactors,
+     and style preferences.
+
+   Fix the in-scope findings in a single `impl-fixes` child agent, listing them
+   one by one as its whole task.
 7. Once code review is complete, launch a `verify` child agent. It validates the
    work using the pre-agreed verification steps and saves its evidence and a
    `verification.md` to the notes directory, following
    [Verification evidence](#verification-evidence). If baseline evidence
    exists, it reads it first and repeats each check with the same kind of
    capture, steps and starting state.
-8. If the `verify` child agent flags any issues, go back to step 5 and address
-   them with an implementer child agent.
+8. If the `verify` child agent flags any issues, triage them as in step 6, then
+   go back to step 5 and address the in-scope ones with an implementer child
+   agent.
 9. When verification has finished, the working tree should be clean with all
    work committed. Close every Rex child pane and repository tab you started. Write
    `report.html` to the notes directory and `open` it. It covers:
    1. Relevant implementation notes.
    2. Anything that has diverged from what was originally scoped.
-   3. Anything for the user to action or decide.
+   3. Anything for the user to action or decide, including every follow-up.
    4. Verification evidence, with screenshots and videos referenced by relative
       path. Embed videos with `<video controls>` and their key-moment
       screenshot as the poster. Show before/after pairs side by side.
