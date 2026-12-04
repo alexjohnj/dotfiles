@@ -82,10 +82,9 @@ to the goal.
 4. Create a work branch (`alexj/<slug>`) if not already on a suitable branch.
 5. Launch `impl-<slug>` child agents to implement the work:
    - A lone implementer runs in the work branch's checkout.
-   - Parallel implementers each get their own worktree off the work branch:
-     `git worktree add ~/src/plex/worktrees/<repo>/<slug> -b alexj/<slug> <work-branch>`,
-     used as their working directory. Once all are finished, integrate their
-     commits onto the work branch and remove the worktrees.
+   - Parallel implementers each create their own worktree off the work branch
+     (on a branch named `alexj/<slug>`) and work in it. Once all are finished,
+     integrate their commits onto the work branch and remove the worktrees.
    - Each implementer calls the Skill tool with `tdd` to build the ticket, and
      commits its work before reporting done.
 6. Once all implementers are finished, call the Skill tool with `code-review` on
