@@ -2,6 +2,7 @@
   config,
   pkgs,
   llm-agents,
+  mattpocock-skills,
   ...
 }:
 let
@@ -43,6 +44,8 @@ in
     ++ (with llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
       claude-desktop
     ]);
+
+  programs.claude-code.skills.pr = "${mattpocock-skills}/skills/engineering/pr";
 
   home.file.".config/containers/auth.json".text = builtins.toJSON {
     credHelpers = {
