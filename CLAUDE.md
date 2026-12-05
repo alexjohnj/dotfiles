@@ -44,9 +44,9 @@ A NixOS desktop using an NVIDIA graphics card and an AMD Ryzen CPU. Key programs
 used on Pikachu include:
 
 - `home/niri` as its window manager (https://yalter.github.io/niri/).
-- `home/dunst` to display notifications.
-- `home/rofi` as an application launcher.
-- `home/waybar` as the menu bar.
+- `home/noctalia` (https://github.com/noctalia-dev/noctalia) as its desktop
+  shell: application launcher, power menu, lock screen, and volume and media
+  controls. niri binds call it through `noctalia msg`.
 
 ### Pibox
 
