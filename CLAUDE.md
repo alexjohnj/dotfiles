@@ -64,3 +64,5 @@ nix flake check
 nix fmt **/*.nix
 ```
 
+`nix flake check` also validates `home/niri/config.kdl` with `niri validate`.
+

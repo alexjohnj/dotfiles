@@ -143,6 +143,17 @@
         ];
       };
 
+      checks.x86_64-linux.niri-config =
+        let
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        in
+        pkgs.runCommand "niri-config" { nativeBuildInputs = [ pkgs.niri ]; } ''
+          cp ${./home/niri/config.kdl} config.kdl
+          echo 'cursor { xcursor-size 24; }' > cursor.kdl
+          niri validate -c config.kdl
+          touch $out
+        '';
+
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);
     };
 }
